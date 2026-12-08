@@ -1,0 +1,97 @@
+﻿import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
+import { Sidebar } from '@/components/sidebar';
+import {
+  currentUserPermissionsQueryOptions,
+  currentUserRolesQueryOptions,
+} from '@/lib/queries';
+
+const ROUTE_PERMISSIONS: Array<[string, string[]]> = [
+  ['/email', ['email:manage']],
+  ['/it-service-requests', ['it_service_request:list']],
+  ['/rd-service-requests', ['rd_service_request:list']],
+  ['/counseling/packages', ['counseling_package:list', 'counseling_package:manage']],
+  ['/consultancy', ['consultancy_profile:manage_own', 'consultancy_profile:manage', 'consultancy_request:list_own']],
+  ['/counseling', ['counseling:slot:list', 'counseling:booking:list', 'counseling:booking:list_own']],
+  ['/courses', ['course:list']],
+  ['/course-categories', ['course_category:list']],
+  ['/enrollments', ['course_enrollment:list']],
+  ['/my-enrollments', ['course_enrollment:list', 'course_enrollment:read']],
+  ['/payments', ['payment:list', 'payment:create']],
+  ['/announcements', ['announcement:list']],
+  ['/users', ['user:list']],
+  ['/roles', ['rbac:role:list']],
+  ['/permissions', ['rbac:permission:list']],
+  ['/sessions', ['session:list']],
+];
+
+const COURSE_QUESTION_STAFF_ROLES = [
+  'superadmin',
+  'admin',
+  'instructor',
+  'teaching_assistant',
+];
+
+export const Route = createFileRoute('/_authenticated')({
+  beforeLoad: async ({ context, location }) => {
+    if (!context.auth.isAuthenticated) {
+      throw redirect({
+        to: '/login',
+        search: { redirect: location.href, verify: undefined, email: undefined },
+      });
+    }
+
+    const access = await context.queryClient.ensureQueryData(
+      currentUserPermissionsQueryOptions,
+    );
+
+    const pathname = location.pathname.replace(/\/+$/, '') || '/';
+    const isCourseQuestionsPath =
+      pathname === '/course-questions' ||
+      pathname.startsWith('/course-questions/');
+
+    if (isCourseQuestionsPath && !access.is_superuser) {
+      const roleData = await context.queryClient.ensureQueryData(
+        currentUserRolesQueryOptions,
+      );
+      const hasStaffRole = roleData.roles.some(role =>
+        COURSE_QUESTION_STAFF_ROLES.includes(role),
+      );
+
+      if (!hasStaffRole) {
+        throw redirect({ to: '/profile' });
+      }
+    }
+
+    if (access.is_superuser) return;
+
+    const matched = ROUTE_PERMISSIONS.find(
+      ([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+    );
+
+    if (
+      matched &&
+      !matched[1].some(permission => access.permissions.includes(permission))
+    ) {
+      throw redirect({ to: '/profile' });
+    }
+  },
+  component: AuthenticatedLayout,
+});
+
+function AuthenticatedLayout() {
+  const { auth } = Route.useRouteContext();
+
+  return (
+    <div className="flex min-h-dvh flex-col overflow-hidden bg-background md:h-screen md:flex-row">
+      <Sidebar auth={auth} />
+      <main className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
+        <Outlet />
+      </main>
+    </div>
+  );
+}
+
+
+
+
+

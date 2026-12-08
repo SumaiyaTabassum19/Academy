@@ -1,0 +1,232 @@
+[1mdiff --git a/app/modules/payment/domain/entities.py b/app/modules/payment/domain/events.py[m
+[1mindex 4d7a583..9e47c35 100644[m
+[1m--- a/app/modules/payment/domain/entities.py[m
+[1m+++ b/app/modules/payment/domain/events.py[m
+[36m@@ -1,197 +1,42 @@[m
+[31m-from dataclasses import dataclass, field[m
+[31m-from datetime import UTC, datetime[m
+[31m-from decimal import Decimal[m
+[31m-from enum import StrEnum[m
+[32m+[m[32mfrom dataclasses import dataclass[m
+ [m
+[31m-from app.core.money import Currency[m
+[31m-from app.modules.payment.domain.exceptions import ([m
+[31m-    InvalidPaymentStatusTransitionError,[m
+[31m-    PaymentNotRefundableError,[m
+[31m-    RefundExceedsPaymentError,[m
+[31m-)[m
+ [m
+[31m-JsonDict = dict[str, object][m
+[31m-[m
+[31m-[m
+[31m-class PaymentProvider(StrEnum):[m
+[31m-    SSLCOMMERZ = "sslcommerz"[m
+[31m-    BKASH = "bkash"[m
+[31m-    NAGAD = "nagad"[m
+[31m-    ROCKET = "rocket"[m
+[31m-    MANUAL = "manual"[m
+[31m-    FAKE = "fake"[m
+[31m-[m
+[31m-[m
+[31m-class PaymentStatus(StrEnum):[m
+[31m-    INITIATED = "initiated"[m
+[31m-    PENDING = "pending"[m
+[31m-    SUCCEEDED = "succeeded"[m
+[31m-    FAILED = "failed"[m
+[31m-    CANCELLED = "cancelled"[m
+[31m-    EXPIRED = "expired"[m
+[31m-    REFUNDED = "refunded"[m
+[31m-    PARTIALLY_REFUNDED = "partially_refunded"[m
+[31m-[m
+[31m-[m
+[31m-TERMINAL = {[m
+[31m-    PaymentStatus.SUCCEEDED,[m
+[31m-    PaymentStatus.FAILED,[m
+[31m-    PaymentStatus.CANCELLED,[m
+[31m-    PaymentStatus.EXPIRED,[m
+[31m-    PaymentStatus.REFUNDED,[m
+[31m-    PaymentStatus.PARTIALLY_REFUNDED,[m
+[31m-}[m
+[31m-[m
+[31m-# A payment only ever moves forward. Gateways retry and deliver out of order, so[m
+[31m-# the state machine — not handler ordering — is what rejects a `failed` webhook[m
+[31m-# arriving after a `succeeded` one.[m
+[31m-ALLOWED: dict[PaymentStatus, set[PaymentStatus]] = {[m
+[31m-    PaymentStatus.INITIATED: {[m
+[31m-        PaymentStatus.PENDING,[m
+[31m-        PaymentStatus.SUCCEEDED,[m
+[31m-        PaymentStatus.FAILED,[m
+[31m-        PaymentStatus.CANCELLED,[m
+[31m-        PaymentStatus.EXPIRED,[m
+[31m-    },[m
+[31m-    PaymentStatus.PENDING: {[m
+[31m-        PaymentStatus.SUCCEEDED,[m
+[31m-        PaymentStatus.FAILED,[m
+[31m-        PaymentStatus.CANCELLED,[m
+[31m-        PaymentStatus.EXPIRED,[m
+[31m-    },[m
+[31m-    PaymentStatus.SUCCEEDED: {PaymentStatus.REFUNDED, PaymentStatus.PARTIALLY_REFUNDED},[m
+[31m-    PaymentStatus.PARTIALLY_REFUNDED: {PaymentStatus.REFUNDED, PaymentStatus.PARTIALLY_REFUNDED},[m
+[31m-    PaymentStatus.FAILED: set(),[m
+[31m-    PaymentStatus.CANCELLED: set(),[m
+[31m-    PaymentStatus.EXPIRED: set(),[m
+[31m-    PaymentStatus.REFUNDED: set(),[m
+[31m-}[m
+[31m-[m
+[31m-[m
+[31m-class RefundStatus(StrEnum):[m
+[31m-    REQUESTED = "requested"[m
+[31m-    PROCESSING = "processing"[m
+[31m-    SUCCEEDED = "succeeded"[m
+[31m-    FAILED = "failed"[m
+[31m-[m
+[31m-[m
+[31m-class PaymentEventSource(StrEnum):[m
+[31m-    WEBHOOK = "webhook"[m
+[31m-    CALLBACK = "callback"[m
+[31m-    POLL = "poll"[m
+[31m-    ADMIN = "admin"[m
+[31m-[m
+[31m-[m
+[31m-@dataclass[m
+[31m-class Payment:[m
+[32m+[m[32m@dataclass(frozen=True)[m
+[32m+[m[32mclass PaymentInitiatedEvent:[m
+[32m+[m[32m    payment_uuid: str[m
+     enrollment_id: int | None[m
+     user_id: int[m
+[31m-    provider: PaymentProvider[m
+[31m-    amount: Decimal[m
+[31m-    idempotency_key: str[m
+[31m-    merchant_ref: str[m
+[32m+[m[32m    provider: str[m
+     counseling_booking_id: int | None = None[m
+[31m-    id: int | None = None[m
+[31m-    uuid: str | None = None[m
+[31m-    currency: Currency = Currency.BDT[m
+[31m-    status: PaymentStatus = PaymentStatus.INITIATED[m
+[31m-    gateway_transaction_id: str | None = None[m
+[31m-    gateway_status: str | None = None[m
+[31m-    redirect_url: str | None = None[m
+[31m-    paid_at: datetime | None = None[m
+[31m-    failure_code: str | None = None[m
+[31m-    failure_reason: str | None = None[m
+[31m-    raw_response: JsonDict | None = None[m
+[31m-    created_at: datetime | None = None[m
+[31m-    updated_at: datetime | None = None[m
+[31m-    deleted_at: datetime | None = None[m
+[31m-[m
+[31m-    @property[m
+[31m-    def is_terminal(self) -> bool:[m
+[31m-        return self.status in TERMINAL[m
+[31m-[m
+[31m-    def _transition(self, target: PaymentStatus) -> None:[m
+[31m-        if target not in ALLOWED[self.status]:[m
+[31m-            raise InvalidPaymentStatusTransitionError([m
+[31m-                f"Cannot move a payment from '{self.status.value}' to '{target.value}'."[m
+[31m-            )[m
+[31m-        self.status = target[m
+ [m
+[31m-    def mark_pending(self, gateway_transaction_id: str | None = None) -> None:[m
+[31m-        self._transition(PaymentStatus.PENDING)[m
+[31m-        if gateway_transaction_id:[m
+[31m-            self.gateway_transaction_id = gateway_transaction_id[m
+ [m
+[31m-    def mark_succeeded(self, gateway_transaction_id: str, raw: JsonDict | None = None) -> None:[m
+[31m-        self._transition(PaymentStatus.SUCCEEDED)[m
+[31m-        self.gateway_transaction_id = gateway_transaction_id[m
+[31m-        self.paid_at = datetime.now(UTC)[m
+[31m-        self.raw_response = raw[m
+[32m+[m[32m@dataclass(frozen=True)[m
+[32m+[m[32mclass PaymentSucceededEvent:[m
+[32m+[m[32m    """Published only after the enrollment has been activated in the same[m
+[32m+[m[32m    transaction. Everything subscribing to this may be eventually consistent."""[m
+ [m
+[31m-    def mark_failed(self, code: str | None = None, reason: str | None = None, raw: JsonDict | None = None) -> None:[m
+[31m-        self._transition(PaymentStatus.FAILED)[m
+[31m-        self.failure_code = code[m
+[31m-        self.failure_reason = reason[m
+[31m-        self.raw_response = raw[m
+[31m-[m
+[31m-    def mark_cancelled(self) -> None:[m
+[31m-        self._transition(PaymentStatus.CANCELLED)[m
+[31m-[m
+[31m-    def mark_expired(self) -> None:[m
+[31m-        self._transition(PaymentStatus.EXPIRED)[m
+[31m-[m
+[31m-    def apply_refund(self, refunded_total: Decimal) -> None:[m
+[31m-        """Move to refunded or partially refunded given the new refunded total."""[m
+[31m-        if self.status not in (PaymentStatus.SUCCEEDED, PaymentStatus.PARTIALLY_REFUNDED):[m
+[31m-            raise PaymentNotRefundableError("Only a succeeded payment can be refunded.")[m
+[31m-        if refunded_total > self.amount:[m
+[31m-            raise RefundExceedsPaymentError(f"Refunds totalling {refunded_total} exceed the payment of {self.amount}.")[m
+[31m-        self._transition(PaymentStatus.REFUNDED if refunded_total == self.amount else PaymentStatus.PARTIALLY_REFUNDED)[m
+[31m-[m
+[31m-[m
+[31m-@dataclass[m
+[31m-class PaymentEvent:[m
+[31m-    """An append-only record of everything a gateway told us.[m
+[31m-[m
+[31m-    Doubles as the webhook dedupe key: ``(provider, provider_event_id)`` is[m
+[31m-    unique, so a retried delivery fails to insert and is recognised as a repeat[m
+[31m-    rather than processed twice.[m
+[31m-    """[m
+[31m-[m
+[31m-    payment_id: int[m
+[31m-    source: PaymentEventSource[m
+[31m-    provider: PaymentProvider[m
+[31m-    event_type: str[m
+[31m-    id: int | None = None[m
+[31m-    uuid: str | None = None[m
+[31m-    signature_valid: bool = False[m
+[31m-    provider_event_id: str | None = None[m
+[31m-    payload: JsonDict = field(default_factory=dict)[m
+[31m-    received_at: datetime | None = None[m
+[31m-    created_at: datetime | None = None[m
+[31m-    updated_at: datetime | None = None[m
+[31m-    deleted_at: datetime | None = None[m
+[32m+[m[32m    payment_uuid: str[m
+[32m+[m[32m    enrollment_id: int | None[m
+[32m+[m[32m    user_id: int[m
+[32m+[m[32m    amount: str[m
+[32m+[m[32m    currency: str[m
+[32m+[m[32m    counseling_booking_id: int | None = None[m
+ [m
+ [m
+[31m-@dataclass[m
+[31m-class Refund:[m
+[31m-    payment_id: int[m
+[31m-    amount: Decimal[m
+[31m-    requested_by: int[m
+[31m-    id: int | None = None[m
+[31m-    uuid: str | None = None[m
+[31m-    reason: str | None = None[m
+[31m-    status: RefundStatus = RefundStatus.REQUESTED[m
+[31m-    gateway_refund_id: str | None = None[m
+[31m-    approved_by: int | None = None[m
+[31m-    raw_response: JsonDict | None = None[m
+[31m-    created_at: datetime | None = None[m
+[31m-    updated_at: datetime | None = None[m
+[31m-    deleted_at: datetime | None = None[m
+[32m+[m[32m@dataclass(frozen=True)[m
+[32m+[m[32mclass PaymentFailedEvent:[m
+[32m+[m[32m    payment_uuid: str[m
+[32m+[m[32m    enrollment_id: int | None[m
+[32m+[m[32m    user_id: int[m
+[32m+[m[32m    failure_code: str | None[m
+[32m+[m[32m    counseling_booking_id: int | None = None[m
+ [m
+[31m-    def mark_succeeded(self, gateway_refund_id: str | None = None) -> None:[m
+[31m-        self.status = RefundStatus.SUCCEEDED[m
+[31m-        self.gateway_refund_id = gateway_refund_id[m
+ [m
+[31m-    def mark_failed(self) -> None:[m
+[31m-        self.status = RefundStatus.FAILED[m
+[32m+[m[32m@dataclass(frozen=True)[m
+[32m+[m[32mclass RefundProcessedEvent:[m
+[32m+[m[32m    refund_uuid: str[m
+[32m+[m[32m    payment_uuid: str[m
+[32m+[m[32m    user_id: int[m
+[32m+[m[32m    amount: str[m
+[32m+[m[32m    fully_refunded: bool[m
+[32m+[m[32m    counseling_booking_id: int | None = None[m

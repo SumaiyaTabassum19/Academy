@@ -1,0 +1,43 @@
+name: mtns-academy-db
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: mtns-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432" # Exposed for local tools like DBeaver/pgAdmin
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      PGDATA: /var/lib/postgresql/data
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - mtns-academy-backend
+
+  redis:
+    image: redis:8-alpine
+    container_name: mtns-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379" # Exposed for local tools like RedisInsight
+    # volatile-ttl evicts the keys closest to expiring first. Every key this app
+    # writes has a TTL, so under pressure it sheds the least useful ones instead
+    # of an arbitrary key - which under allkeys-lru could be a token blacklist
+    # entry, silently making a revoked token valid again.
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy volatile-ttl
+    volumes:
+      - redis_data:/data
+    networks:
+      - mtns-academy-backend
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  mtns-academy-backend:
+    external: true # Connects to the network created manually

@@ -1,0 +1,64 @@
+target-version = "py314"
+line-length = 120
+
+[lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "RUF",  # ruff-specific
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+]
+ignore = [
+    "N999",  # too strict for non-global packages
+]
+
+[lint.flake8-bugbear]
+# B008 exists to catch a mutable default evaluated once at import. These are the
+# two cases where a call in a default is the intended API, not that bug:
+# FastAPI's injection markers, and PaginationParams, which is frozen.
+#
+# Declared here rather than per file — the previous per-file list had grown past
+# sixty entries and needed four new ones for every module added.
+extend-immutable-calls = [
+    "fastapi.Body",
+    "fastapi.Depends",
+    "fastapi.File",
+    "fastapi.Form",
+    "fastapi.Header",
+    "fastapi.Path",
+    "fastapi.Query",
+    "fastapi.Security",
+    "app.core.pagination.PaginationParams",
+    # A guard factory: called once at import to build the dependency.
+    "app.core.auth.require_permission",
+    "app.modules.auth.api.dependencies.require_permission",
+]
+
+[lint.per-file-ignores]
+"**/tests/**" = [
+    "N802",  # allow lowercase test function names
+]
+"app/core/settings.py" = [
+    "N802",  # uppercase property names match env vars
+]
+"app/core/response.py" = [
+    "N815",  # statusCode is JSEND API contract, not a naming violation
+]
+
+[lint.pydocstyle]
+convention = "google"
+
+[format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = true
+line-ending = "lf"
+
+[lint.isort]
+known-first-party = ["app"]
+split-on-trailing-comma = false

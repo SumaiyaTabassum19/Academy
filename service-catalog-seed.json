@@ -1,0 +1,784 @@
+{
+  "it": [
+    {
+      "slug": "website-development",
+      "title": "Website Development",
+      "shortTitle": "Website Development",
+      "category": "Web Solutions",
+      "summary": "Professional, responsive websites that help businesses and organizations build a strong online presence.",
+      "description": "We plan and develop modern websites for businesses, educational institutions, professionals and organizations. Each project is structured around its goals, audience, content and future growth.",
+      "idealFor": [
+        "Business and corporate websites",
+        "Educational institution websites",
+        "Personal portfolios and professional profiles",
+        "Landing pages and campaign websites",
+        "Blogs and content-focused websites"
+      ],
+      "deliverables": [
+        "Responsive page layouts",
+        "Content and navigation structure",
+        "Contact and inquiry sections",
+        "Search-friendly page foundations",
+        "Deployment-ready website"
+      ],
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "slug": "web-application-development",
+      "title": "Web Application Development",
+      "shortTitle": "Web Applications",
+      "category": "Software Development",
+      "summary": "Custom web applications that simplify daily operations, workflows and business management.",
+      "description": "We design web-based systems around real operational requirements, with role-based access, dashboards, structured data and workflows that can grow with an organization.",
+      "idealFor": [
+        "School and college management systems",
+        "Inventory and product management",
+        "HR and payroll workflows",
+        "CRM and customer management",
+        "Booking and management portals"
+      ],
+      "deliverables": [
+        "Requirement-based application modules",
+        "User roles and permissions",
+        "Administrative dashboards",
+        "Database-backed workflows",
+        "Testing and deployment support"
+      ],
+      "technologies": [
+        "React",
+        "Next.js",
+        "FastAPI",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "slug": "ecommerce-development",
+      "title": "E-commerce Development",
+      "shortTitle": "E-commerce Solutions",
+      "category": "Web Solutions",
+      "summary": "Online stores with product catalogues, order workflows and payment integration options.",
+      "description": "We build online shopping experiences that make it easier to present products, manage orders and serve customers. Payment, delivery and other integrations are planned according to the project requirements.",
+      "idealFor": [
+        "Retail and fashion businesses",
+        "Online product stores",
+        "Small and medium businesses",
+        "Digital product sellers",
+        "Growing brands"
+      ],
+      "deliverables": [
+        "Product catalogue and product pages",
+        "Cart and checkout workflow",
+        "Order management interface",
+        "Payment integration planning",
+        "Responsive storefront"
+      ],
+      "technologies": [
+        "Next.js",
+        "React",
+        "REST APIs",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "slug": "backend-api-development",
+      "title": "Backend & API Development",
+      "shortTitle": "Backend & APIs",
+      "category": "Engineering",
+      "summary": "Secure backend services, database design and API integrations for digital products.",
+      "description": "We develop the server-side foundation behind websites and applications, including data models, authentication, business logic and integrations with external services.",
+      "idealFor": [
+        "Web and mobile application teams",
+        "Businesses modernizing existing systems",
+        "Projects requiring custom APIs",
+        "Platforms with multiple user roles",
+        "Systems requiring third-party integrations"
+      ],
+      "deliverables": [
+        "REST API design and implementation",
+        "Database schema and relationships",
+        "Authentication and authorization",
+        "Integration endpoints",
+        "API documentation and testing"
+      ],
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Redis"
+      ]
+    },
+    {
+      "slug": "educational-software-lms",
+      "title": "Educational Software & LMS",
+      "shortTitle": "Educational Software",
+      "category": "Education Technology",
+      "summary": "Digital learning and academic management solutions for education providers.",
+      "description": "We help education providers organize learning content, student activities and administrative workflows through purpose-built educational technology.",
+      "idealFor": [
+        "Coaching centres and academies",
+        "Training institutes",
+        "Schools and colleges",
+        "Online course providers",
+        "Professional training organizations"
+      ],
+      "deliverables": [
+        "Course and learning structures",
+        "Student and instructor workflows",
+        "Enrollment and progress features",
+        "Administrative management tools",
+        "Integration planning"
+      ],
+      "technologies": [
+        "Next.js",
+        "React",
+        "FastAPI",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "slug": "ui-ux-design",
+      "title": "UI/UX Design",
+      "shortTitle": "UI/UX Design",
+      "category": "Design",
+      "summary": "Clear, consistent and user-focused interfaces for websites, applications and dashboards.",
+      "description": "We turn product requirements into understandable user journeys and interface designs, helping users complete tasks with less friction.",
+      "idealFor": [
+        "New website and app concepts",
+        "Dashboard redesigns",
+        "Existing product improvements",
+        "Mobile-first experiences",
+        "Early-stage product prototypes"
+      ],
+      "deliverables": [
+        "User flow planning",
+        "Wireframes and page structure",
+        "High-fidelity interface concepts",
+        "Reusable visual components",
+        "Developer handoff guidance"
+      ],
+      "technologies": [
+        "Figma",
+        "Design Systems",
+        "Responsive UI",
+        "Accessibility Principles"
+      ]
+    },
+    {
+      "slug": "graphic-design-branding",
+      "title": "Graphic Design & Branding",
+      "shortTitle": "Graphic Design",
+      "category": "Creative Services",
+      "summary": "Visual identity and communication materials for businesses, professionals and organizations.",
+      "description": "We create consistent visual materials that help organizations communicate their identity across digital and print channels.",
+      "idealFor": [
+        "New businesses and startups",
+        "Educational organizations",
+        "Personal brands",
+        "Social media campaigns",
+        "Promotional activities"
+      ],
+      "deliverables": [
+        "Logo and identity concepts",
+        "Social media creative designs",
+        "Business card layouts",
+        "Promotional graphics",
+        "Brand visual guidance"
+      ],
+      "technologies": [
+        "Figma",
+        "Adobe Illustrator",
+        "Adobe Photoshop",
+        "Brand Guidelines"
+      ]
+    },
+    {
+      "slug": "hosting-deployment-maintenance",
+      "title": "Hosting, Deployment & Maintenance",
+      "shortTitle": "Hosting & Maintenance",
+      "category": "Technical Operations",
+      "summary": "Deployment assistance, website updates, backups and ongoing technical maintenance.",
+      "description": "We help prepare applications for production and support their ongoing operation. Hosting and infrastructure choices depend on the needs, traffic and budget of each project.",
+      "idealFor": [
+        "Newly developed websites",
+        "Existing business websites",
+        "Organizations without in-house IT support",
+        "Applications needing regular updates",
+        "Projects planning a deployment"
+      ],
+      "deliverables": [
+        "Deployment planning",
+        "Domain and hosting setup assistance",
+        "Backup planning",
+        "Performance checks",
+        "Maintenance and update support"
+      ],
+      "technologies": [
+        "Cloud Hosting",
+        "Docker",
+        "Linux",
+        "CI/CD"
+      ]
+    },
+    {
+      "slug": "it-support-security",
+      "title": "IT Support & Security",
+      "shortTitle": "IT Support & Security",
+      "category": "Technical Operations",
+      "summary": "Practical technical support, troubleshooting and security-focused maintenance.",
+      "description": "We help identify and resolve common website and application issues and review basic security practices. The scope of every security engagement is agreed before work begins.",
+      "idealFor": [
+        "Businesses with website issues",
+        "Organizations needing technical assistance",
+        "Existing application owners",
+        "Teams planning a security review",
+        "Websites requiring bug fixes"
+      ],
+      "deliverables": [
+        "Issue assessment and troubleshooting",
+        "Bug fixing within agreed scope",
+        "Basic security configuration review",
+        "Dependency and update recommendations",
+        "Technical support documentation"
+      ],
+      "technologies": [
+        "Application Security",
+        "Linux",
+        "Docker",
+        "Database Security"
+      ]
+    },
+    {
+      "slug": "seo-digital-solutions",
+      "title": "SEO & Digital Solutions",
+      "shortTitle": "SEO & Digital Solutions",
+      "category": "Digital Growth",
+      "summary": "Technical website improvements and measurement foundations for better online visibility.",
+      "description": "We improve technical foundations that help search engines understand a website and help owners measure its performance. Rankings and traffic outcomes are not guaranteed.",
+      "idealFor": [
+        "Business websites",
+        "Educational websites",
+        "Content publishers",
+        "Newly launched websites",
+        "Organizations improving site performance"
+      ],
+      "deliverables": [
+        "Technical SEO review",
+        "Metadata and page structure recommendations",
+        "Performance improvement guidance",
+        "Analytics setup assistance",
+        "Search Console setup assistance"
+      ],
+      "technologies": [
+        "Technical SEO",
+        "Google Analytics",
+        "Search Console",
+        "Web Performance"
+      ]
+    }
+  ],
+  "rd": [
+    {
+      "slug": "research-consultation",
+      "title": "Research Consultation & Mentorship",
+      "shortTitle": "Research Consultation",
+      "category": "Research Design & Literature",
+      "summary": "One-to-one guidance to refine research ideas, objectives and project direction.",
+      "description": "Get structured academic and technical research guidance—from understanding a research problem to planning a realistic and achievable project.",
+      "idealFor": [
+        "Undergraduate and postgraduate students",
+        "Independent researchers",
+        "University research teams",
+        "Organizations exploring research"
+      ],
+      "deliverables": [
+        "Research problem refinement",
+        "Research objective development",
+        "Research planning guidance",
+        "Consultation summary and next-step plan"
+      ],
+      "technologies": [
+        "Research Planning",
+        "Academic Mentorship",
+        "Research Design"
+      ]
+    },
+    {
+      "slug": "thesis-dissertation-guidance",
+      "title": "Thesis & Dissertation Guidance",
+      "shortTitle": "Thesis & Dissertation",
+      "category": "Thesis & Dissertation",
+      "summary": "Structured support throughout the thesis and dissertation research lifecycle.",
+      "description": "Guidance for topic selection, research planning, chapter structure, methodology, analysis interpretation, revision and preparation for academic review. The researcher retains authorship and responsibility for the submitted work.",
+      "idealFor": [
+        "Undergraduate thesis students",
+        "Master's dissertation students",
+        "MPhil and PhD researchers",
+        "Working professionals pursuing academic research"
+      ],
+      "deliverables": [
+        "Topic and scope consultation",
+        "Chapter-wise research plan",
+        "Methodology and analysis guidance",
+        "Revision checklist",
+        "Viva preparation guidance"
+      ],
+      "technologies": [
+        "Thesis Planning",
+        "Academic Writing",
+        "Research Methods"
+      ]
+    },
+    {
+      "slug": "research-proposal-synopsis",
+      "title": "Research Proposal & Synopsis Development",
+      "shortTitle": "Proposal & Synopsis",
+      "category": "Thesis & Dissertation",
+      "summary": "Develop a clear, coherent and researchable proposal or synopsis.",
+      "description": "Support for shaping a research proposal with a focused title, background, problem statement, research gap, objectives, questions, conceptual framework, methodology and references.",
+      "idealFor": [
+        "Thesis and dissertation applicants",
+        "MPhil and PhD researchers",
+        "Grant and project applicants",
+        "Academic research teams"
+      ],
+      "deliverables": [
+        "Title refinement",
+        "Problem statement and rationale",
+        "Objectives and research questions",
+        "Conceptual framework guidance",
+        "Methodology outline"
+      ],
+      "technologies": [
+        "Proposal Design",
+        "Research Gap Analysis",
+        "Academic Referencing"
+      ]
+    },
+    {
+      "slug": "literature-review",
+      "title": "Literature Review & Research Gap Analysis",
+      "shortTitle": "Literature Review",
+      "category": "Research Design & Literature",
+      "summary": "Organize academic sources, synthesize evidence and identify research gaps.",
+      "description": "Support for discovering relevant academic literature, organizing sources, comparing findings, synthesizing themes and developing a clear research-gap narrative.",
+      "idealFor": [
+        "Thesis and dissertation researchers",
+        "Research proposal authors",
+        "Academic project teams",
+        "Institutional research teams"
+      ],
+      "deliverables": [
+        "Literature search strategy",
+        "Organized source matrix",
+        "Thematic synthesis framework",
+        "Research-gap summary",
+        "Reference organization guidance"
+      ],
+      "technologies": [
+        "Academic Databases",
+        "Reference Management",
+        "Thematic Synthesis"
+      ]
+    },
+    {
+      "slug": "systematic-literature-review",
+      "title": "Systematic Literature Review & Evidence Synthesis",
+      "shortTitle": "Systematic Review",
+      "category": "Research Design & Literature",
+      "summary": "Plan and document a transparent, reproducible literature review process.",
+      "description": "Methodological support for systematic, scoping and other structured reviews, including review questions, protocol planning, search strategies, screening criteria and evidence synthesis. PRISMA 2020 guidance can be incorporated where appropriate.",
+      "idealFor": [
+        "Postgraduate and doctoral researchers",
+        "Review paper authors",
+        "Academic research groups",
+        "Evidence synthesis projects"
+      ],
+      "deliverables": [
+        "Review question and protocol guidance",
+        "Database search strategy",
+        "Inclusion and exclusion criteria",
+        "Screening workflow",
+        "PRISMA flow diagram guidance",
+        "Evidence extraction and synthesis plan"
+      ],
+      "technologies": [
+        "PRISMA 2020",
+        "Systematic Review Methods",
+        "Reference Management"
+      ]
+    },
+    {
+      "slug": "research-methodology",
+      "title": "Research Methodology & Study Design",
+      "shortTitle": "Research Methodology",
+      "category": "Research Design & Literature",
+      "summary": "Choose suitable research methods aligned with your questions and objectives.",
+      "description": "Develop a defensible research design with appropriate qualitative, quantitative or mixed-method approaches, sampling, instruments, data collection and analysis strategies.",
+      "idealFor": [
+        "Thesis and dissertation projects",
+        "Academic researchers",
+        "Institutional studies",
+        "Applied research teams"
+      ],
+      "deliverables": [
+        "Research design outline",
+        "Method selection rationale",
+        "Sampling strategy",
+        "Data collection plan",
+        "Methodology documentation guidance"
+      ],
+      "technologies": [
+        "Qualitative Methods",
+        "Quantitative Methods",
+        "Mixed Methods"
+      ]
+    },
+    {
+      "slug": "questionnaire-research-instrument",
+      "title": "Questionnaire & Research Instrument Design",
+      "shortTitle": "Questionnaire Design",
+      "category": "Research Design & Literature",
+      "summary": "Design clear research instruments aligned with study objectives.",
+      "description": "Guidance for questionnaire structure, variable mapping, measurement scales, question wording and pilot-testing considerations.",
+      "idealFor": [
+        "Survey-based thesis researchers",
+        "Social science researchers",
+        "Business research teams",
+        "Institutional studies"
+      ],
+      "deliverables": [
+        "Variable and construct mapping",
+        "Questionnaire structure",
+        "Measurement scale guidance",
+        "Pilot-testing checklist",
+        "Instrument review feedback"
+      ],
+      "technologies": [
+        "Survey Design",
+        "Measurement Scales",
+        "Research Instruments"
+      ]
+    },
+    {
+      "slug": "data-analysis",
+      "title": "Research Data Analysis & Interpretation",
+      "shortTitle": "Data Analysis",
+      "category": "Data & Analytics",
+      "summary": "Responsible data preparation, statistical analysis and interpretation.",
+      "description": "Support for cleaning and exploring supplied research data, selecting appropriate statistical methods, presenting results and interpreting findings in relation to research questions.",
+      "idealFor": [
+        "Academic researchers",
+        "Survey-based studies",
+        "Institutional research",
+        "Business research teams"
+      ],
+      "deliverables": [
+        "Data quality and cleaning report",
+        "Descriptive and inferential analysis",
+        "Tables and visualizations",
+        "Results interpretation guidance",
+        "Analysis documentation"
+      ],
+      "technologies": [
+        "SPSS",
+        "R",
+        "Python",
+        "Statistical Analysis"
+      ]
+    },
+    {
+      "slug": "qualitative-data-analysis",
+      "title": "Qualitative Data Coding & Analysis",
+      "shortTitle": "Qualitative Analysis",
+      "category": "Data & Analytics",
+      "summary": "Organize qualitative evidence through coding and structured interpretation.",
+      "description": "Methodological support for interview, focus group and textual datasets through coding frameworks, theme development and transparent qualitative interpretation.",
+      "idealFor": [
+        "Interview-based researchers",
+        "Social science students",
+        "Education researchers",
+        "Qualitative research teams"
+      ],
+      "deliverables": [
+        "Coding framework guidance",
+        "Codebook structure",
+        "Theme development",
+        "Evidence organization",
+        "Findings presentation guidance"
+      ],
+      "technologies": [
+        "Thematic Analysis",
+        "Content Analysis",
+        "Qualitative Methods"
+      ]
+    },
+    {
+      "slug": "data-collection-processing",
+      "title": "Data Collection Planning & Processing",
+      "shortTitle": "Data Processing",
+      "category": "Data & Analytics",
+      "summary": "Plan reliable data collection and prepare datasets for analysis.",
+      "description": "Support for data collection workflows, data dictionaries, validation rules, cleaning procedures and reproducible dataset preparation.",
+      "idealFor": [
+        "Survey researchers",
+        "Institutional studies",
+        "Applied research projects",
+        "Research teams working with existing datasets"
+      ],
+      "deliverables": [
+        "Data collection workflow",
+        "Data dictionary",
+        "Validation and cleaning rules",
+        "Prepared dataset structure",
+        "Data quality notes"
+      ],
+      "technologies": [
+        "Data Cleaning",
+        "Data Validation",
+        "Python",
+        "Spreadsheet Workflows"
+      ]
+    },
+    {
+      "slug": "ai-ml-research-development",
+      "title": "AI & Machine Learning Research",
+      "shortTitle": "AI & ML Research",
+      "category": "Technology R&D",
+      "summary": "Applied AI and machine learning experimentation, prototyping and evaluation.",
+      "description": "Explore research problems through data assessment, baseline experiments, model development, evaluation and transparent technical reporting.",
+      "idealFor": [
+        "Academic AI research",
+        "Technology startups",
+        "Applied research teams",
+        "Organizations exploring intelligent systems"
+      ],
+      "deliverables": [
+        "Problem and feasibility assessment",
+        "Dataset assessment",
+        "Experimental prototype",
+        "Model evaluation report",
+        "Technical documentation"
+      ],
+      "technologies": [
+        "Python",
+        "Machine Learning",
+        "Deep Learning",
+        "Model Evaluation"
+      ]
+    },
+    {
+      "slug": "software-research-development",
+      "title": "Software Research & Development",
+      "shortTitle": "Software R&D",
+      "category": "Technology R&D",
+      "summary": "Research-driven software prototypes and technical proof-of-concept development.",
+      "description": "Investigate technical approaches and build prototypes to validate software concepts, workflows, system architectures and application ideas.",
+      "idealFor": [
+        "University project teams",
+        "Technology startups",
+        "Innovation teams",
+        "Organizations testing software concepts"
+      ],
+      "deliverables": [
+        "Technical feasibility review",
+        "System architecture proposal",
+        "Proof of concept",
+        "Prototype evaluation",
+        "Technical documentation"
+      ],
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "React",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "slug": "technical-paper-development",
+      "title": "Technical & Engineering Research Support",
+      "shortTitle": "Technical Research",
+      "category": "Technology R&D",
+      "summary": "Research and documentation support for technical and engineering projects.",
+      "description": "Support for structuring technical problems, reviewing relevant methods, documenting algorithms and system designs, and presenting experiments and results.",
+      "idealFor": [
+        "Computer science researchers",
+        "Engineering students",
+        "Technical paper authors",
+        "Applied technology teams"
+      ],
+      "deliverables": [
+        "Technical problem definition",
+        "Method and algorithm documentation",
+        "Experiment planning",
+        "Results presentation guidance",
+        "Technical report structure"
+      ],
+      "technologies": [
+        "Algorithms",
+        "Software Engineering",
+        "Experimental Evaluation"
+      ]
+    },
+    {
+      "slug": "product-innovation",
+      "title": "Product Innovation & Prototyping",
+      "shortTitle": "Product Innovation",
+      "category": "Technology R&D",
+      "summary": "Evaluate new ideas and turn promising concepts into testable prototypes.",
+      "description": "Explore user needs, product requirements and technical options before validating concepts through early prototypes and proof-of-concept development.",
+      "idealFor": [
+        "Entrepreneurs and startups",
+        "Business innovation teams",
+        "Product owners",
+        "Institutional innovation projects"
+      ],
+      "deliverables": [
+        "Concept assessment",
+        "Requirements outline",
+        "Prototype or proof of concept",
+        "Product development recommendations"
+      ],
+      "technologies": [
+        "Product Discovery",
+        "Prototyping",
+        "UI/UX",
+        "Software Engineering"
+      ]
+    },
+    {
+      "slug": "research-paper-manuscript",
+      "title": "Research Paper & Manuscript Development",
+      "shortTitle": "Research Manuscript",
+      "category": "Publication & Academic Quality",
+      "summary": "Improve the structure, clarity and presentation of research manuscripts.",
+      "description": "Guidance for developing research papers from completed studies, including manuscript structure, title, abstract, keywords, methods presentation, results organization and discussion.",
+      "idealFor": [
+        "Thesis researchers preparing papers",
+        "Early-career researchers",
+        "Academic project teams",
+        "Conference paper authors"
+      ],
+      "deliverables": [
+        "Manuscript structure review",
+        "Title and abstract feedback",
+        "Section organization",
+        "Tables and figure presentation guidance",
+        "Author revision checklist"
+      ],
+      "technologies": [
+        "Academic Writing",
+        "Research Communication",
+        "Citation Management"
+      ]
+    },
+    {
+      "slug": "journal-publication-support",
+      "title": "Journal & Conference Publication Support",
+      "shortTitle": "Publication Support",
+      "category": "Publication & Academic Quality",
+      "summary": "Prepare research outputs for a suitable journal or conference submission.",
+      "description": "Guidance on identifying relevant publication venues, understanding author guidelines, preparing submission materials and responding constructively to reviewer feedback. Publication or acceptance is never guaranteed.",
+      "idealFor": [
+        "Research paper authors",
+        "Postgraduate researchers",
+        "Faculty and research teams",
+        "Conference contributors"
+      ],
+      "deliverables": [
+        "Journal and conference scope review",
+        "Author guideline checklist",
+        "Submission readiness review",
+        "Cover letter guidance",
+        "Reviewer response structure"
+      ],
+      "technologies": [
+        "Publication Ethics",
+        "Journal Selection",
+        "Academic Communication"
+      ]
+    },
+    {
+      "slug": "academic-editing-proofreading",
+      "title": "Academic Editing, Proofreading & Formatting",
+      "shortTitle": "Editing & Formatting",
+      "category": "Publication & Academic Quality",
+      "summary": "Improve academic clarity, consistency, language and document presentation.",
+      "description": "Editing and proofreading support for grammar, readability, structure, formatting, citations, references, tables and figures while preserving the author's meaning and contribution.",
+      "idealFor": [
+        "Thesis and dissertation authors",
+        "Research paper authors",
+        "Academic professionals",
+        "Students preparing final submissions"
+      ],
+      "deliverables": [
+        "Language and clarity review",
+        "Consistency and formatting checks",
+        "Citation and reference checks",
+        "Table and figure presentation review",
+        "Correction checklist"
+      ],
+      "technologies": [
+        "Academic Style Guides",
+        "APA",
+        "IEEE",
+        "Document Formatting"
+      ]
+    },
+    {
+      "slug": "thesis-correction-viva",
+      "title": "Thesis Correction & Viva Preparation",
+      "shortTitle": "Correction & Viva",
+      "category": "Thesis & Dissertation",
+      "summary": "Prepare revisions and communicate research confidently during a viva.",
+      "description": "Support for organizing supervisor or examiner feedback, planning corrections, improving presentation structure and preparing to explain research decisions and limitations.",
+      "idealFor": [
+        "Thesis and dissertation candidates",
+        "Master's students",
+        "MPhil and PhD researchers",
+        "Researchers preparing for final review"
+      ],
+      "deliverables": [
+        "Correction matrix",
+        "Revision prioritization",
+        "Response-to-comments guidance",
+        "Viva presentation outline",
+        "Practice question framework"
+      ],
+      "technologies": [
+        "Academic Presentation",
+        "Research Communication",
+        "Revision Planning"
+      ]
+    },
+    {
+      "slug": "feasibility-study",
+      "title": "Technical Feasibility & Research Study",
+      "shortTitle": "Feasibility Study",
+      "category": "Technology R&D",
+      "summary": "Assess technical feasibility, constraints, risks and implementation options.",
+      "description": "Evidence-based assessment of proposed research or technology initiatives in terms of requirements, resources, technical options, risks and practical implementation.",
+      "idealFor": [
+        "Businesses evaluating new systems",
+        "Institutional project owners",
+        "Startup founders",
+        "Research and development teams"
+      ],
+      "deliverables": [
+        "Requirement assessment",
+        "Technical options analysis",
+        "Risk and constraint review",
+        "Feasibility report"
+      ],
+      "technologies": [
+        "Technical Research",
+        "System Analysis",
+        "Risk Assessment"
+      ]
+    }
+  ]
+}

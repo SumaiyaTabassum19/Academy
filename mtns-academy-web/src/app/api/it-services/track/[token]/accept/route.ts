@@ -1,0 +1,31 @@
+import { API_BASE_URL } from '@/lib/config';
+
+export const dynamic = 'force-dynamic';
+
+type Context = { params: Promise<{ token: string }> };
+
+export async function POST(_request: Request, { params }: Context) {
+  try {
+    const { token } = await params;
+    const response = await fetch(
+      `${API_BASE_URL}/public/it-services/track/${encodeURIComponent(token)}/accept`,
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        cache: 'no-store',
+      },
+    );
+    return new Response(await response.text(), {
+      status: response.status,
+      headers: {
+        'Content-Type': response.headers.get('content-type') ?? 'application/json',
+        'Cache-Control': 'no-store',
+      },
+    });
+  } catch {
+    return Response.json(
+      { detail: 'Unable to accept the quotation. Please try again.' },
+      { status: 502 },
+    );
+  }
+}

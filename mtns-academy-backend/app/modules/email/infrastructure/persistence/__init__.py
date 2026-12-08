@@ -1,0 +1,1 @@
+﻿"""Email persistence models."""

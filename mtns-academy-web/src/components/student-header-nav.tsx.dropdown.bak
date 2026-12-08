@@ -1,0 +1,100 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+type NavItem = { href: string; label: string };
+
+type Props = {
+  visitorItems: NavItem[];
+  menuClass: string;
+};
+
+function collectRoles(value: unknown, output: string[] = []): string[] {
+  if (typeof value === 'string') {
+    output.push(value.toLowerCase());
+    return output;
+  }
+
+  if (Array.isArray(value)) {
+    for (const item of value) collectRoles(item, output);
+    return output;
+  }
+
+  if (value && typeof value === 'object') {
+    const record = value as Record<string, unknown>;
+
+    for (const key of ['name', 'slug', 'code', 'role']) {
+      if (typeof record[key] === 'string') {
+        output.push(String(record[key]).toLowerCase());
+      }
+    }
+
+    for (const key of ['data', 'roles', 'items', 'user_roles']) {
+      if (record[key] !== undefined) collectRoles(record[key], output);
+    }
+  }
+
+  return output;
+}
+
+export function StudentHeaderNav({ visitorItems, menuClass }: Props) {
+  const [isStudent, setIsStudent] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    let active = true;
+
+    fetch('/api/auth/me/roles', { cache: 'no-store' })
+      .then(async response => {
+        if (!response.ok) return null;
+        return response.json();
+      })
+      .then(body => {
+        if (!active || !body) return;
+        setIsStudent(collectRoles(body).includes('student'));
+      })
+      .catch(() => {
+        if (active) setIsStudent(false);
+      });
+
+    return () => { active = false; };
+  }, []);
+
+  const items = visitorItems.filter(
+    item => !(pathname.startsWith('/ncourse/') && item.href === '/profile')
+  );
+
+  return (
+    <>
+      <nav aria-label="Main" className="hidden items-center justify-center gap-1 lg:flex">
+        {items.map(item => (
+          <Link key={item.href} href={item.href} className={menuClass}>
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+
+      <details className="relative lg:hidden">
+        <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted [&::-webkit-details-marker]:hidden">
+          <span aria-hidden="true" className="text-base">≡</span>
+        </summary>
+        <nav
+          aria-label="Mobile navigation"
+          className="absolute right-0 top-full z-50 mt-2 max-h-[calc(100dvh-5rem)] w-64 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-border bg-background p-2 shadow-xl"
+        >
+          {items.map(item => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="block rounded-lg px-4 py-3 text-sm font-medium text-muted-foreground no-underline decoration-transparent transition-colors hover:bg-muted hover:text-foreground hover:no-underline focus:no-underline"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      </details>
+    </>
+  );
+}

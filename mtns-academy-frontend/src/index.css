@@ -1,0 +1,578 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/roboto";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #FFFFFF;
+  --foreground: oklch(0.145 0.008 326);
+  --heading: oklch(0.145 0.008 326);
+  --card: #FFFFFF;
+  --card-foreground: oklch(0.145 0.008 326);
+  --popover: #FFFFFF;
+  --popover-foreground: oklch(0.145 0.008 326);
+
+  --primary: oklch(0.555 0.163 48.998);
+  --primary-foreground: oklch(0.987 0.022 95.277);
+
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.96 0.003 325.6);
+  --muted-foreground: oklch(0.542 0.034 322.5);
+  --accent: oklch(0.96 0.003 325.6);
+  --accent-foreground: oklch(0.212 0.019 322.12);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #FFFFFF;
+  --border: oklch(0.922 0.005 325.62);
+  --input: oklch(0.922 0.005 325.62);
+  --ring: oklch(0.711 0.019 323.02);
+
+  --link: oklch(0.555 0.163 48.998);
+  --link-hover: oklch(0.666 0.179 58.318);
+  --nav-foreground: oklch(0.145 0.008 326);
+  --nav-hover: oklch(0.555 0.163 48.998);
+
+  --radius: 0.625rem;
+  --radius-DEFAULT: 0.625rem;
+
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: oklch(0.145 0.008 326);
+  --sidebar-primary: oklch(0.555 0.163 48.998);
+  --sidebar-primary-foreground: oklch(0.987 0.022 95.277);
+  --sidebar-accent: oklch(0.96 0.003 325.6);
+  --sidebar-accent-foreground: oklch(0.212 0.019 322.12);
+  --sidebar-border: oklch(0.922 0.005 325.62);
+  --sidebar-ring: oklch(0.711 0.019 323.02);
+
+  --chart-1: oklch(0.555 0.163 48.998);
+  --chart-2: oklch(0.666 0.179 58.318);
+  --chart-3: oklch(0.715 0.143 50);
+  --chart-4: oklch(0.865 0.127 70);
+  --chart-5: oklch(0.145 0.008 326);
+
+  color-scheme: light;
+
+  --secondary-background: oklch(0.96 0.003 325.6);
+  --navbar: #FFFFFF;
+  --navbar-foreground: oklch(0.145 0.008 326);
+  --footer: #FFFFFF;
+  --footer-foreground: oklch(0.145 0.008 326);
+  --footer-border: oklch(0.922 0.005 325.62);
+  --disabled: oklch(0.922 0.005 325.62);
+
+  --icon: oklch(0.555 0.163 48.998);
+  --action-icon: oklch(0.666 0.179 58.318);
+  --search-icon: oklch(0.542 0.034 322.5);
+  --notification-icon: oklch(0.555 0.163 48.998);
+  --delete-icon: oklch(0.577 0.245 27.325);
+
+  --success: #287A55;
+  --warning: oklch(0.666 0.179 58.318);
+}
+
+.dark {
+  --background: oklch(0.145 0.008 326);
+  --foreground: oklch(0.985 0 0);
+  --heading: oklch(0.985 0 0);
+  --card: oklch(0.212 0.019 322.12);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.212 0.019 322.12);
+  --popover-foreground: oklch(0.985 0 0);
+
+  --primary: oklch(0.666 0.179 58.318);
+  --primary-foreground: oklch(0.279 0.077 45.635);
+
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.263 0.024 320.12);
+  --muted-foreground: oklch(0.711 0.019 323.02);
+  --accent: oklch(0.263 0.024 320.12);
+  --accent-foreground: oklch(0.985 0 0);
+
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: #FFFFFF;
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.666 0.179 58.318);
+
+  --link: oklch(0.666 0.179 58.318);
+  --link-hover: oklch(0.865 0.127 70);
+  --nav-foreground: oklch(0.985 0 0);
+  --nav-hover: oklch(0.666 0.179 58.318);
+
+  --radius: 0.625rem;
+  --radius-DEFAULT: 0.625rem;
+
+  --sidebar: oklch(0.212 0.019 322.12);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.769 0.188 70.08);
+  --sidebar-primary-foreground: oklch(0.279 0.077 45.635);
+  --sidebar-accent: oklch(0.263 0.024 320.12);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.666 0.179 58.318);
+
+  --chart-1: oklch(0.666 0.179 58.318);
+  --chart-2: oklch(0.769 0.188 70.08);
+  --chart-3: oklch(0.555 0.163 48.998);
+  --chart-4: oklch(0.865 0.127 70);
+  --chart-5: oklch(0.985 0 0);
+
+  color-scheme: dark;
+
+  --secondary-background: oklch(0.212 0.019 322.12);
+  --navbar: oklch(0.145 0.008 326);
+  --navbar-foreground: oklch(0.985 0 0);
+  --footer: oklch(0.145 0.008 326);
+  --footer-foreground: oklch(0.985 0 0);
+  --footer-border: oklch(1 0 0 / 10%);
+  --disabled: oklch(0.274 0.006 286.033);
+
+  --icon: oklch(0.666 0.179 58.318);
+  --action-icon: oklch(0.769 0.188 70.08);
+  --search-icon: oklch(0.711 0.019 323.02);
+  --notification-icon: oklch(0.666 0.179 58.318);
+  --delete-icon: oklch(0.704 0.191 22.216);
+
+  --success: #72C99A;
+  --warning: oklch(0.769 0.188 70.08);
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'Roboto Variable', sans-serif;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  a {
+    transition: color 150ms ease;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  button,
+  [role="button"] {
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+}
+
+/* MTNS semantic theme defaults */
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--heading);
+  }
+
+  a {
+    color: var(--link);
+    text-decoration-color: transparent;
+    transition: color 150ms ease, text-decoration-color 150ms ease;
+  }
+
+  a:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+
+/* MTNS ADMIN DASHBOARD DESIGN UPGRADE */
+
+/* Refined neutral workspace and premium navy navigation */
+:root {
+  --background: #f5f7fb;
+  --sidebar: #111c2e;
+  --sidebar-foreground: #e7edf7;
+  --sidebar-primary: #f28c28;
+  --sidebar-primary-foreground: #172033;
+  --sidebar-accent: #1d2b42;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(226, 232, 240, 0.10);
+  --sidebar-ring: #f28c28;
+}
+
+.dark {
+  --background: #0b1220;
+  --sidebar: #0d1728;
+  --sidebar-foreground: #e7edf7;
+  --sidebar-primary: #f5a34f;
+  --sidebar-primary-foreground: #172033;
+  --sidebar-accent: #1a2940;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(226, 232, 240, 0.09);
+  --sidebar-ring: #f5a34f;
+}
+
+.admin-shell {
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(242, 140, 40, 0.045), transparent 34%),
+    var(--background);
+}
+
+.admin-main {
+  min-height: 0;
+  background: transparent;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+}
+
+.admin-main::-webkit-scrollbar,
+.admin-nav::-webkit-scrollbar {
+  width: 7px;
+}
+
+.admin-main::-webkit-scrollbar-thumb,
+.admin-nav::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.4);
+}
+
+.admin-sidebar {
+  background: linear-gradient(180deg, #142238 0%, #101b2d 55%, #0d1728 100%);
+  border-right: 1px solid rgba(226, 232, 240, 0.09);
+  box-shadow: 12px 0 36px rgba(15, 23, 42, 0.07);
+}
+
+.admin-brand {
+  border-bottom-color: rgba(226, 232, 240, 0.10);
+  padding-left: 1.15rem;
+  padding-right: 1.15rem;
+}
+
+.admin-brand-mark {
+  border-radius: 0.8rem;
+  background: linear-gradient(145deg, #ffad55, #e97817);
+  box-shadow: 0 5px 16px rgba(242, 140, 40, 0.25);
+}
+
+.admin-nav {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+
+.admin-nav-link {
+  color: #b9c6d8;
+  letter-spacing: 0.005em;
+  min-height: 43px;
+  position: relative;
+}
+
+.admin-nav-link:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.075);
+  text-decoration: none;
+}
+
+.admin-nav-link.bg-primary {
+  color: #ffffff !important;
+  background: linear-gradient(105deg, #e97817, #f59b3d);
+  box-shadow: 0 5px 16px rgba(233, 120, 23, 0.22);
+}
+
+.admin-nav-link.bg-primary:hover {
+  background: linear-gradient(105deg, #e97817, #f59b3d);
+}
+
+.admin-sidebar-footer {
+  border-top-color: rgba(226, 232, 240, 0.10);
+}
+
+.admin-sidebar-footer button {
+  color: #b9c6d8;
+  border-radius: 0.75rem;
+  min-height: 42px;
+}
+
+.admin-sidebar-footer button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.admin-mobilebar {
+  background: #142238;
+  color: #f8fafc;
+  border-bottom-color: rgba(226, 232, 240, 0.10);
+}
+
+.admin-mobilebar button {
+  color: #e7edf7;
+}
+
+.admin-mobilebar button:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+@media (max-width: 767px) {
+  .admin-main {
+    overscroll-behavior-y: contain;
+  }
+
+  .admin-sidebar {
+    box-shadow: 18px 0 48px rgba(15, 23, 42, 0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-sidebar,
+  .admin-nav-link {
+    transition: none !important;
+  }
+}
+
+/* MTNS ADMIN INNER PAGES DESIGN UPGRADE */
+
+/* Consistent content typography */
+.admin-main {
+  color: var(--foreground);
+}
+
+.admin-main h1 {
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+
+.admin-main h2 {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.admin-main h3 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* Shared cards */
+.admin-main [data-slot="card"] {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035),
+              0 12px 28px rgba(15, 23, 42, 0.025);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.admin-main [data-slot="card"]:hover {
+  border-color: color-mix(in srgb, var(--border), var(--primary) 16%);
+}
+
+.admin-main [data-slot="card-header"] {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.admin-main [data-slot="card-content"] {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+/* Buttons */
+.admin-main [data-slot="button"] {
+  border-radius: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  transition: transform 150ms ease, box-shadow 150ms ease,
+              background-color 150ms ease;
+}
+
+.admin-main [data-slot="button"]:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.admin-main [data-slot="button"][data-variant="default"] {
+  box-shadow: 0 2px 7px rgba(233, 120, 23, 0.15);
+}
+
+/* Form controls */
+.admin-main [data-slot="input"],
+.admin-main [data-slot="textarea"],
+.admin-main [data-slot="select-trigger"] {
+  border-radius: 0.7rem;
+  border-color: var(--border);
+  background-color: var(--card);
+  min-height: 2.55rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.admin-main [data-slot="input"]:focus-visible,
+.admin-main [data-slot="textarea"]:focus-visible,
+.admin-main [data-slot="select-trigger"]:focus-visible {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary), transparent 84%);
+}
+
+/* Status badges */
+.admin-main [data-slot="badge"] {
+  min-height: 1.45rem;
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Tables across admin pages */
+.admin-main table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.admin-main table thead th {
+  height: 2.9rem;
+  padding: 0.75rem 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.admin-main table tbody td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+}
+
+.admin-main table tbody tr {
+  transition: background-color 140ms ease;
+}
+
+.admin-main table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-main .admin-data-table {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.admin-main .admin-table-head {
+  background: color-mix(in srgb, var(--muted), transparent 35%);
+}
+
+.admin-main .admin-table-row:hover {
+  background: color-mix(in srgb, var(--primary), transparent 96%);
+}
+
+/* Dialogs and popovers */
+[data-slot="dialog-content"] {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.2);
+}
+
+[data-slot="dialog-title"] {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+[data-slot="select-content"] {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.14);
+}
+
+/* Consistent focus visibility */
+.admin-main a:focus-visible,
+.admin-main button:focus-visible {
+  outline-offset: 3px;
+}
+
+/* Mobile layout */
+@media (max-width: 640px) {
+  .admin-main h1 {
+    font-size: 1.3rem;
+  }
+
+  .admin-main [data-slot="card"] {
+    border-radius: 0.85rem;
+  }
+
+  .admin-main [data-slot="card-header"],
+  .admin-main [data-slot="card-content"] {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .admin-main table tbody td {
+    padding: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-main [data-slot="card"],
+  .admin-main [data-slot="button"],
+  .admin-main [data-slot="input"],
+  .admin-main [data-slot="textarea"],
+  .admin-main table tbody tr {
+    transition: none !important;
+  }
+}
